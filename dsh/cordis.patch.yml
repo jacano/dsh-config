@@ -22,3 +22,12 @@
         defaultInput: [text, image]
         models:
           - { id: deepseek-v4.1-flash, name: DeepSeek V4.1 Flash (OpenDesign), contextWindow: 1000000, maxTokens: 128000, reasoningEfforts: { low: low, medium: medium, high: high, xhigh: xhigh, max: max } }
+      openkodo:
+        displayName: OpenKodo
+        api: openai-completions
+        baseURL: https://api.openkodo.dev/v1
+        apiKeyEnv: OPENKODO_API_KEY
+        defaultContextWindow: 1000000
+        defaultInput: [text]
+        models:
+          - { id: deepseek-v4.1-flash-1017, name: DeepSeek V4.1 Flash 1017 (OpenKodo), contextWindow: 1000000, maxTokens: 65536, reasoningEfforts: { low: low, high: high, max: max } }
