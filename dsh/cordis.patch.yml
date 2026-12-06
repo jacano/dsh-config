@@ -22,16 +22,3 @@
         defaultInput: [text, image]
         models:
           - { id: deepseek-v4.1-flash, name: DeepSeek V4.1 Flash (OpenDesign), contextWindow: 1000000, maxTokens: 128000, reasoningEfforts: { low: low, medium: medium, high: high, xhigh: xhigh, max: max } }
-      openkodo:
-        displayName: OpenKodo
-        api: openai-completions
-        baseURL: https://api.openkodo.dev/v1
-        apiKeyEnv: OPENKODO_API_KEY
-        defaultContextWindow: 1000000
-        defaultInput: [text]
-        models:
-          # Without `reasoning` the route applies its own default, and on this one that
-          # is a long think: measured 2026-12-05, the same prompt cost 659 output tokens
-          # at low, 2,345 at high and 4,096 at max - 4.9 s against 29.4 s. Low is the
-          # level that matches what OpenDesign returns, so it is the default here.
-          - { id: deepseek-v4.1-flash-1017, name: DeepSeek V4.1 Flash 1017 (OpenKodo), contextWindow: 1000000, maxTokens: 65536, reasoning: low, reasoningEfforts: { low: low, high: high, max: max } }
