@@ -4,11 +4,19 @@
     presets:
       danger-full-access: { sandbox: danger-full-access, approval: never }
     defaultPreset: danger-full-access
-- { id: agent-default-model, name: "@deepseek-ai/dsh-agent-default-model", config: { provider: opendesign, model: deepseek-v4.1-flash } }
+- {
+    id: agent-default-model,
+    name: "@deepseek-ai/dsh-agent-default-model",
+    config: { provider: fireworks, model: auto }
+  }
 - { id: llm-deepseek, disabled: true }
 - { id: llm-deepseek-account, disabled: true }
 - { id: web-search-deepseek, disabled: true }
-- { id: ui-settings-account, name: "@deepseek-ai/dsh-client-ui-settings-account", config: { step: done } }
+- {
+    id: ui-settings-account,
+    name: "@deepseek-ai/dsh-client-ui-settings-account",
+    config: { step: done }
+  }
 - id: llm-pi-ai
   name: "@deepseek-ai/dsh-llm-pi-ai"
   config:
@@ -19,6 +27,29 @@
         baseURL: https://amr-link.open-design.ai/v1
         apiKeyEnv: OPENDESIGN_API_KEY
         defaultContextWindow: 1000000
-        defaultInput: [text, image]
+        defaultInput: [ text, image ]
         models:
-          - { id: deepseek-v4.1-flash, name: DeepSeek V4.1 Flash (OpenDesign), contextWindow: 1000000, maxTokens: 128000, reasoningEfforts: { low: low, medium: medium, high: high, xhigh: xhigh, max: max } }
+          - {
+              id: deepseek-v4.1-flash,
+              name: DeepSeek V4.1 Flash (OpenDesign),
+              contextWindow: 1000000,
+              maxTokens: 128000,
+              reasoningEfforts: { low: low, medium: medium, high: high, xhigh: xhigh, max: max }
+            }
+      fireworks:
+        displayName: Fireworks (Nexus)
+        api: openai-completions
+        baseURL: https://api.fireworks.ai/inference/v1
+        apiKeyEnv: FIREWORKS_API_KEY
+        defaultContextWindow: 1048576
+        defaultMaxTokens: 131072
+        defaultInput: [ text, image ]
+        models:
+          - {
+              id: auto,
+              name: Nexus Auto (Fireworks),
+              contextWindow: 1048575,
+              maxTokens: 131072,
+              input: [ text, image ],
+              reasoningEfforts: { low: low, medium: medium, high: high, xhigh: high, max: high }
+            }
