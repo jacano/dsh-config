@@ -7,7 +7,7 @@
 - {
     id: agent-default-model,
     name: "@deepseek-ai/dsh-agent-default-model",
-    config: { provider: fireworks, model: auto }
+    config: { provider: opendesign, model: deepseek-v4.1-flash }
   }
 - { id: llm-deepseek, disabled: true }
 - { id: llm-deepseek-account, disabled: true }
@@ -35,21 +35,4 @@
               contextWindow: 1000000,
               maxTokens: 128000,
               reasoningEfforts: { low: low, medium: medium, high: high, xhigh: xhigh, max: max }
-            }
-      fireworks:
-        displayName: Fireworks (Nexus)
-        api: openai-completions
-        baseURL: https://api.fireworks.ai/inference/v1
-        apiKeyEnv: FIREWORKS_API_KEY
-        defaultContextWindow: 1048576
-        defaultMaxTokens: 131072
-        defaultInput: [ text, image ]
-        models:
-          - {
-              id: auto,
-              name: Nexus Auto (Fireworks),
-              contextWindow: 1048575,
-              maxTokens: 131072,
-              input: [ text, image ],
-              reasoningEfforts: { low: low, medium: medium, high: high, xhigh: high, max: high }
             }
