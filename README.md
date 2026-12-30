@@ -6,7 +6,6 @@ models in its menu.
 | Repository | Holds |
 | --- | --- |
 | **dsh-config** (here) | The DeepSeek Harness configuration: providers and the model menu. |
-| [model-bench](https://github.com/jacano/model-bench) | The benchmark that chooses the model menu, and the page it publishes. |
 | [agent-skills](https://github.com/jacano/agent-skills) | Procedures an agent follows, with the code they need. |
 
 ## Install
@@ -48,12 +47,8 @@ Six rules worth knowing before editing it:
   that earns a 400 on the OpenAI shape wants `anthropic-messages`.
 - **Never commit a key.** `.gitignore` refuses the file.
 
-What each row costs and measured, and why the menu holds what it holds, is in
-[model-bench](https://github.com/jacano/model-bench). No number is copied here: it would go
-stale, and nobody would notice.
-
-Changing a model id here is half a change: `model-bench` checks this file against its policy,
-and `measure` there exits non-zero until the two agree.
+No price and no measured speed is copied here: a number would go stale, and nobody would
+notice. This file says which routes exist, not which one is fastest.
 
 ## License
 
