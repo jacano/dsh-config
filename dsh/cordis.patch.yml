@@ -36,3 +36,11 @@
               maxTokens: 128000,
               reasoningEfforts: { low: low, medium: medium, high: high, xhigh: xhigh, max: max }
             }
+          - {
+              id: kimi-k3.2-flash,
+              name: Kimi K3.2 Flash (OpenDesign),
+              contextWindow: 1048000,
+              maxTokens: 32000,
+              input: [ text, image ],
+              reasoningEfforts: { low: low, medium: medium, high: high, xhigh: xhigh, max: max }
+            }
